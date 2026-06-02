@@ -1,0 +1,5 @@
+// test3.sy - contains a deliberate syntax error (missing semicolon)
+x = 5
+y = 10;
+if (x > 0)
+    y = y + 1;

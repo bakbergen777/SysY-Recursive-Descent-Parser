@@ -1,0 +1,9 @@
+// test1.sy - basic assignment, if, and if-else
+x = 10;
+y = x + 5;
+if (x > 0)
+    y = y * 2;
+if (x == y)
+    z = 1;
+else
+    z = 0;

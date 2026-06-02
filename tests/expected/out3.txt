@@ -1,0 +1,94 @@
+================ SOURCE PROGRAM ================
+// test3.sy - contains a deliberate syntax error (missing semicolon)
+x = 5
+y = 10;
+if (x > 0)
+    y = y + 1;
+
+================================================
+
+------------ TOKEN STREAM ------------
+  (line 2, col 1)  x
+  (line 2, col 3)  =
+  (line 2, col 5)  5
+  (line 3, col 1)  y
+  (line 3, col 3)  =
+  (line 3, col 5)  10
+  (line 3, col 7)  ;
+  (line 4, col 1)  if
+  (line 4, col 4)  (
+  (line 4, col 5)  x
+  (line 4, col 7)  >
+  (line 4, col 9)  0
+  (line 4, col 10)  )
+  (line 5, col 5)  y
+  (line 5, col 7)  =
+  (line 5, col 9)  y
+  (line 5, col 11)  +
+  (line 5, col 13)  1
+  (line 5, col 14)  ;
+--------------------------------------
+
+----------- PARSE TREE -----------
+Program
+|-- Stmt
+|   `-- AssignStmt
+|       |-- LVal
+|       |   `-- IDENT(x)
+|       |-- '='
+|       |-- Exp
+|       |   `-- AddExp
+|       |       `-- MulExp
+|       |           `-- UnaryExp
+|       |               `-- PrimaryExp
+|       |                   `-- Number
+|       |                       `-- INT_CONST(5)
+|       `-- '<missing>'
+|-- Stmt
+|-- Stmt
+|-- Stmt
+`-- Stmt
+    `-- IfStmt
+        |-- 'if'
+        |-- '('
+        |-- Cond
+        |   `-- LOrExp
+        |       `-- LAndExp
+        |           `-- EqExp
+        |               `-- RelExp
+        |                   |-- AddExp
+        |                   |   `-- MulExp
+        |                   |       `-- UnaryExp
+        |                   |           `-- PrimaryExp
+        |                   |               `-- LVal
+        |                   |                   `-- IDENT(x)
+        |                   |-- '>'
+        |                   `-- AddExp
+        |                       `-- MulExp
+        |                           `-- UnaryExp
+        |                               `-- PrimaryExp
+        |                                   `-- Number
+        |                                       `-- INT_CONST(0)
+        |-- ')'
+        `-- Stmt
+            `-- AssignStmt
+                |-- LVal
+                |   `-- IDENT(y)
+                |-- '='
+                |-- Exp
+                |   `-- AddExp
+                |       |-- MulExp
+                |       |   `-- UnaryExp
+                |       |       `-- PrimaryExp
+                |       |           `-- LVal
+                |       |               `-- IDENT(y)
+                |       |-- '+'
+                |       `-- MulExp
+                |           `-- UnaryExp
+                |               `-- PrimaryExp
+                |                   `-- Number
+                |                       `-- INT_CONST(1)
+                `-- ';'
+----------------------------------
+
+[FAIL] Parsing finished with 4 syntax error(s).

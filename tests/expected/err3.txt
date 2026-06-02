@@ -1,0 +1,4 @@
+[Syntax error] line 3, col 1: expected ';' but found 'y'
+[Syntax error] line 3, col 3: unexpected token '=' at start of statement
+[Syntax error] line 3, col 5: unexpected token '10' at start of statement
+[Syntax error] line 3, col 7: unexpected token ';' at start of statement

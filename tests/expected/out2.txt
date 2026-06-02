@@ -1,0 +1,375 @@
+================ SOURCE PROGRAM ================
+// test2.sy - nested if-else, dangling-else binding, blocks, logical ops
+a = 1;
+b = 2;
+c = 3;
+if (a < b && b < c) {
+    a = a + 1;
+    if (a == 2)
+        b = 0;
+    else {
+        b = 1;
+        c = c - 1;
+    }
+}
+if (a == 0 || b > 5)
+    result = a * (b + c) / 2;
+else
+    result = 0;
+
+================================================
+
+------------ TOKEN STREAM ------------
+  (line 2, col 1)  a
+  (line 2, col 3)  =
+  (line 2, col 5)  1
+  (line 2, col 6)  ;
+  (line 3, col 1)  b
+  (line 3, col 3)  =
+  (line 3, col 5)  2
+  (line 3, col 6)  ;
+  (line 4, col 1)  c
+  (line 4, col 3)  =
+  (line 4, col 5)  3
+  (line 4, col 6)  ;
+  (line 5, col 1)  if
+  (line 5, col 4)  (
+  (line 5, col 5)  a
+  (line 5, col 7)  <
+  (line 5, col 9)  b
+  (line 5, col 11)  &&
+  (line 5, col 14)  b
+  (line 5, col 16)  <
+  (line 5, col 18)  c
+  (line 5, col 19)  )
+  (line 5, col 21)  {
+  (line 6, col 5)  a
+  (line 6, col 7)  =
+  (line 6, col 9)  a
+  (line 6, col 11)  +
+  (line 6, col 13)  1
+  (line 6, col 14)  ;
+  (line 7, col 5)  if
+  (line 7, col 8)  (
+  (line 7, col 9)  a
+  (line 7, col 11)  ==
+  (line 7, col 14)  2
+  (line 7, col 15)  )
+  (line 8, col 9)  b
+  (line 8, col 11)  =
+  (line 8, col 13)  0
+  (line 8, col 14)  ;
+  (line 9, col 5)  else
+  (line 9, col 10)  {
+  (line 10, col 9)  b
+  (line 10, col 11)  =
+  (line 10, col 13)  1
+  (line 10, col 14)  ;
+  (line 11, col 9)  c
+  (line 11, col 11)  =
+  (line 11, col 13)  c
+  (line 11, col 15)  -
+  (line 11, col 17)  1
+  (line 11, col 18)  ;
+  (line 12, col 5)  }
+  (line 13, col 1)  }
+  (line 14, col 1)  if
+  (line 14, col 4)  (
+  (line 14, col 5)  a
+  (line 14, col 7)  ==
+  (line 14, col 10)  0
+  (line 14, col 12)  ||
+  (line 14, col 15)  b
+  (line 14, col 17)  >
+  (line 14, col 19)  5
+  (line 14, col 20)  )
+  (line 15, col 5)  result
+  (line 15, col 12)  =
+  (line 15, col 14)  a
+  (line 15, col 16)  *
+  (line 15, col 18)  (
+  (line 15, col 19)  b
+  (line 15, col 21)  +
+  (line 15, col 23)  c
+  (line 15, col 24)  )
+  (line 15, col 26)  /
+  (line 15, col 28)  2
+  (line 15, col 29)  ;
+  (line 16, col 1)  else
+  (line 17, col 5)  result
+  (line 17, col 12)  =
+  (line 17, col 14)  0
+  (line 17, col 15)  ;
+--------------------------------------
+
+----------- PARSE TREE -----------
+Program
+|-- Stmt
+|   `-- AssignStmt
+|       |-- LVal
+|       |   `-- IDENT(a)
+|       |-- '='
+|       |-- Exp
+|       |   `-- AddExp
+|       |       `-- MulExp
+|       |           `-- UnaryExp
+|       |               `-- PrimaryExp
+|       |                   `-- Number
+|       |                       `-- INT_CONST(1)
+|       `-- ';'
+|-- Stmt
+|   `-- AssignStmt
+|       |-- LVal
+|       |   `-- IDENT(b)
+|       |-- '='
+|       |-- Exp
+|       |   `-- AddExp
+|       |       `-- MulExp
+|       |           `-- UnaryExp
+|       |               `-- PrimaryExp
+|       |                   `-- Number
+|       |                       `-- INT_CONST(2)
+|       `-- ';'
+|-- Stmt
+|   `-- AssignStmt
+|       |-- LVal
+|       |   `-- IDENT(c)
+|       |-- '='
+|       |-- Exp
+|       |   `-- AddExp
+|       |       `-- MulExp
+|       |           `-- UnaryExp
+|       |               `-- PrimaryExp
+|       |                   `-- Number
+|       |                       `-- INT_CONST(3)
+|       `-- ';'
+|-- Stmt
+|   `-- IfStmt
+|       |-- 'if'
+|       |-- '('
+|       |-- Cond
+|       |   `-- LOrExp
+|       |       `-- LAndExp
+|       |           |-- EqExp
+|       |           |   `-- RelExp
+|       |           |       |-- AddExp
+|       |           |       |   `-- MulExp
+|       |           |       |       `-- UnaryExp
+|       |           |       |           `-- PrimaryExp
+|       |           |       |               `-- LVal
+|       |           |       |                   `-- IDENT(a)
+|       |           |       |-- '<'
+|       |           |       `-- AddExp
+|       |           |           `-- MulExp
+|       |           |               `-- UnaryExp
+|       |           |                   `-- PrimaryExp
+|       |           |                       `-- LVal
+|       |           |                           `-- IDENT(b)
+|       |           |-- '&&'
+|       |           `-- EqExp
+|       |               `-- RelExp
+|       |                   |-- AddExp
+|       |                   |   `-- MulExp
+|       |                   |       `-- UnaryExp
+|       |                   |           `-- PrimaryExp
+|       |                   |               `-- LVal
+|       |                   |                   `-- IDENT(b)
+|       |                   |-- '<'
+|       |                   `-- AddExp
+|       |                       `-- MulExp
+|       |                           `-- UnaryExp
+|       |                               `-- PrimaryExp
+|       |                                   `-- LVal
+|       |                                       `-- IDENT(c)
+|       |-- ')'
+|       `-- Stmt
+|           `-- Block
+|               |-- '{'
+|               |-- Stmt
+|               |   `-- AssignStmt
+|               |       |-- LVal
+|               |       |   `-- IDENT(a)
+|               |       |-- '='
+|               |       |-- Exp
+|               |       |   `-- AddExp
+|               |       |       |-- MulExp
+|               |       |       |   `-- UnaryExp
+|               |       |       |       `-- PrimaryExp
+|               |       |       |           `-- LVal
+|               |       |       |               `-- IDENT(a)
+|               |       |       |-- '+'
+|               |       |       `-- MulExp
+|               |       |           `-- UnaryExp
+|               |       |               `-- PrimaryExp
+|               |       |                   `-- Number
+|               |       |                       `-- INT_CONST(1)
+|               |       `-- ';'
+|               |-- Stmt
+|               |   `-- IfStmt
+|               |       |-- 'if'
+|               |       |-- '('
+|               |       |-- Cond
+|               |       |   `-- LOrExp
+|               |       |       `-- LAndExp
+|               |       |           `-- EqExp
+|               |       |               |-- RelExp
+|               |       |               |   `-- AddExp
+|               |       |               |       `-- MulExp
+|               |       |               |           `-- UnaryExp
+|               |       |               |               `-- PrimaryExp
+|               |       |               |                   `-- LVal
+|               |       |               |                       `-- IDENT(a)
+|               |       |               |-- '=='
+|               |       |               `-- RelExp
+|               |       |                   `-- AddExp
+|               |       |                       `-- MulExp
+|               |       |                           `-- UnaryExp
+|               |       |                               `-- PrimaryExp
+|               |       |                                   `-- Number
+|               |       |                                       `-- INT_CONST(2)
+|               |       |-- ')'
+|               |       |-- Stmt
+|               |       |   `-- AssignStmt
+|               |       |       |-- LVal
+|               |       |       |   `-- IDENT(b)
+|               |       |       |-- '='
+|               |       |       |-- Exp
+|               |       |       |   `-- AddExp
+|               |       |       |       `-- MulExp
+|               |       |       |           `-- UnaryExp
+|               |       |       |               `-- PrimaryExp
+|               |       |       |                   `-- Number
+|               |       |       |                       `-- INT_CONST(0)
+|               |       |       `-- ';'
+|               |       |-- 'else'
+|               |       `-- Stmt
+|               |           `-- Block
+|               |               |-- '{'
+|               |               |-- Stmt
+|               |               |   `-- AssignStmt
+|               |               |       |-- LVal
+|               |               |       |   `-- IDENT(b)
+|               |               |       |-- '='
+|               |               |       |-- Exp
+|               |               |       |   `-- AddExp
+|               |               |       |       `-- MulExp
+|               |               |       |           `-- UnaryExp
+|               |               |       |               `-- PrimaryExp
+|               |               |       |                   `-- Number
+|               |               |       |                       `-- INT_CONST(1)
+|               |               |       `-- ';'
+|               |               |-- Stmt
+|               |               |   `-- AssignStmt
+|               |               |       |-- LVal
+|               |               |       |   `-- IDENT(c)
+|               |               |       |-- '='
+|               |               |       |-- Exp
+|               |               |       |   `-- AddExp
+|               |               |       |       |-- MulExp
+|               |               |       |       |   `-- UnaryExp
+|               |               |       |       |       `-- PrimaryExp
+|               |               |       |       |           `-- LVal
+|               |               |       |       |               `-- IDENT(c)
+|               |               |       |       |-- '-'
+|               |               |       |       `-- MulExp
+|               |               |       |           `-- UnaryExp
+|               |               |       |               `-- PrimaryExp
+|               |               |       |                   `-- Number
+|               |               |       |                       `-- INT_CONST(1)
+|               |               |       `-- ';'
+|               |               `-- '}'
+|               `-- '}'
+`-- Stmt
+    `-- IfStmt
+        |-- 'if'
+        |-- '('
+        |-- Cond
+        |   `-- LOrExp
+        |       |-- LAndExp
+        |       |   `-- EqExp
+        |       |       |-- RelExp
+        |       |       |   `-- AddExp
+        |       |       |       `-- MulExp
+        |       |       |           `-- UnaryExp
+        |       |       |               `-- PrimaryExp
+        |       |       |                   `-- LVal
+        |       |       |                       `-- IDENT(a)
+        |       |       |-- '=='
+        |       |       `-- RelExp
+        |       |           `-- AddExp
+        |       |               `-- MulExp
+        |       |                   `-- UnaryExp
+        |       |                       `-- PrimaryExp
+        |       |                           `-- Number
+        |       |                               `-- INT_CONST(0)
+        |       |-- '||'
+        |       `-- LAndExp
+        |           `-- EqExp
+        |               `-- RelExp
+        |                   |-- AddExp
+        |                   |   `-- MulExp
+        |                   |       `-- UnaryExp
+        |                   |           `-- PrimaryExp
+        |                   |               `-- LVal
+        |                   |                   `-- IDENT(b)
+        |                   |-- '>'
+        |                   `-- AddExp
+        |                       `-- MulExp
+        |                           `-- UnaryExp
+        |                               `-- PrimaryExp
+        |                                   `-- Number
+        |                                       `-- INT_CONST(5)
+        |-- ')'
+        |-- Stmt
+        |   `-- AssignStmt
+        |       |-- LVal
+        |       |   `-- IDENT(result)
+        |       |-- '='
+        |       |-- Exp
+        |       |   `-- AddExp
+        |       |       `-- MulExp
+        |       |           |-- UnaryExp
+        |       |           |   `-- PrimaryExp
+        |       |           |       `-- LVal
+        |       |           |           `-- IDENT(a)
+        |       |           |-- '*'
+        |       |           |-- UnaryExp
+        |       |           |   `-- PrimaryExp
+        |       |           |       |-- '('
+        |       |           |       |-- Exp
+        |       |           |       |   `-- AddExp
+        |       |           |       |       |-- MulExp
+        |       |           |       |       |   `-- UnaryExp
+        |       |           |       |       |       `-- PrimaryExp
+        |       |           |       |       |           `-- LVal
+        |       |           |       |       |               `-- IDENT(b)
+        |       |           |       |       |-- '+'
+        |       |           |       |       `-- MulExp
+        |       |           |       |           `-- UnaryExp
+        |       |           |       |               `-- PrimaryExp
+        |       |           |       |                   `-- LVal
+        |       |           |       |                       `-- IDENT(c)
+        |       |           |       `-- ')'
+        |       |           |-- '/'
+        |       |           `-- UnaryExp
+        |       |               `-- PrimaryExp
+        |       |                   `-- Number
+        |       |                       `-- INT_CONST(2)
+        |       `-- ';'
+        |-- 'else'
+        `-- Stmt
+            `-- AssignStmt
+                |-- LVal
+                |   `-- IDENT(result)
+                |-- '='
+                |-- Exp
+                |   `-- AddExp
+                |       `-- MulExp
+                |           `-- UnaryExp
+                |               `-- PrimaryExp
+                |                   `-- Number
+                |                       `-- INT_CONST(0)
+                `-- ';'
+----------------------------------
+
+[OK] Parsing finished successfully. No syntax errors.

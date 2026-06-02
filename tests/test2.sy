@@ -1,0 +1,17 @@
+// test2.sy - nested if-else, dangling-else binding, blocks, logical ops
+a = 1;
+b = 2;
+c = 3;
+if (a < b && b < c) {
+    a = a + 1;
+    if (a == 2)
+        b = 0;
+    else {
+        b = 1;
+        c = c - 1;
+    }
+}
+if (a == 0 || b > 5)
+    result = a * (b + c) / 2;
+else
+    result = 0;

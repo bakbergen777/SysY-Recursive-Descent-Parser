@@ -1,0 +1,9 @@
+# build artifacts
+parser
+*.o
+*.out
+*.exe
+*.dSYM/
+
+# os
+.DS_Store
